@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nome Fácil - Gerador de Nomes para Negócios</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Gere nomes criativos e únicos para seu negócio, projeto ou marca. Ferramenta gratuita para empreendedores, freelancers e criativos.">
+    <meta name="keywords" content="gerador de nomes, nomes de negócios, nomes criativos, nomes de marca, empreendedorismo">
+    <meta name="author" content="Nome Fácil">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Security Headers -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com; font-src 'self' https://cdnjs.cloudflare.com https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self';">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-Frame-Options" content="DENY">
+    <meta http-equiv="X-XSS-Protection" content="1; mode=block">
+    <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Permissions-Policy" content="geolocation=(), microphone=(), camera=()">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://nomefacil.com/">
+    <meta property="og:title" content="Nome Fácil - Gerador de Nomes para Negócios">
+    <meta property="og:description" content="Gere nomes criativos e únicos para seu negócio, projeto ou marca.">
+    <meta property="og:image" content="https://nomefacil.com/images/logo.png">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" integrity="sha512-9usAa10IRO0HhonpyAIVpjrylPvoDwiPUiKdWk5t3PyolY1cOd4DSE0Ga+ri4AuTroPR5aQvXU9xC6qOPnzFeg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" crossorigin="anonymous">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="nav-brand">
+                <div class="logo">
+                    <i class="fas fa-lightbulb"></i>
+                </div>
+                <h1>Nome Fácil</h1>
+            </div>
+            
+            <nav class="nav-menu">
+                <ul>
+                    <li><a href="#home">Início</a></li>
+                    <li><a href="#como-funciona">Como Funciona</a></li>
+                    <li><a href="#exemplos">Exemplos</a></li>
+                    <li><a href="#favoritos">Favoritos</a></li>
+                </ul>
+            </nav>
+            
+            <div class="nav-actions">
+                <button id="themeToggle" class="theme-toggle" onclick="nameGenerator.toggleTheme()" aria-label="Alternar tema">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-background">
+            <div class="floating-elements">
+                <div class="floating-element"></div>
+                <div class="floating-element"></div>
+                <div class="floating-element"></div>
+                <div class="floating-element"></div>
+            </div>
+        </div>
+        <div class="container">
+            <div class="hero-content">
+                <h2>Gere o <span class="gradient-text">Nome Perfeito</span> para seu Negócio</h2>
+                <p class="hero-subtitle">Crie nomes únicos, criativos e marcantes para sua empresa, projeto ou marca em segundos. Ferramenta gratuita para empreendedores e criativos.</p>
+                
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-number">100%</span>
+                        <span class="stat-label">Gratuito</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">⚡</span>
+                        <span class="stat-label">Rápido</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">🎯</span>
+                        <span class="stat-label">Criativo</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">📱</span>
+                        <span class="stat-label">Responsivo</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Generator Section -->
+    <section class="generator">
+        <div class="container">
+            <div class="generator-card">
+                <div class="generator-header">
+                    <h3><i class="fas fa-magic"></i> Gerador de Nomes</h3>
+                    <p>Digite palavras-chave e escolha o estilo para gerar nomes únicos</p>
+                </div>
+                
+                <form id="nameGeneratorForm" class="generator-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="category">
+                                <i class="fas fa-tags"></i>
+                                Categoria do Negócio
+                            </label>
+                            <select id="category" name="category">
+                                <option value="">Selecione uma categoria (opcional)</option>
+                                <option value="tecnologia">Tecnologia</option>
+                                <option value="saude">Saúde</option>
+                                <option value="alimentacao">Alimentação</option>
+                                <option value="moda">Moda</option>
+                                <option value="educacao">Educação</option>
+                                <option value="financeiro">Financeiro</option>
+                                <option value="imobiliario">Imobiliário</option>
+                                <option value="automotivo">Automotivo</option>
+                                <option value="esporte">Esporte</option>
+                                <option value="entretenimento">Entretenimento</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="keywords">
+                                <i class="fas fa-key"></i>
+                                Palavras-chave
+                            </label>
+                            <input 
+                                type="text" 
+                                id="keywords" 
+                                name="keywords" 
+                                placeholder="Ex: tech, verde, rápido, inovação"
+                                required
+                            >
+                            <small>Separe as palavras com vírgula</small>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="style">
+                                <i class="fas fa-palette"></i>
+                                Estilo do Nome
+                            </label>
+                            <select id="style" name="style" required>
+                                <option value="">Selecione um estilo</option>
+                                <option value="profissional">Profissional</option>
+                                <option value="criativo">Criativo</option>
+                                <option value="moderno">Moderno</option>
+                                <option value="clássico">Clássico</option>
+                                <option value="internacional">Internacional</option>
+                                <option value="brasileiro">Brasileiro</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="quantity">
+                                <i class="fas fa-list-ol"></i>
+                                Quantidade de Nomes
+                            </label>
+                            <select id="quantity" name="quantity">
+                                <option value="6">6 nomes</option>
+                                <option value="9" selected>9 nomes</option>
+                                <option value="12">12 nomes</option>
+                                <option value="15">15 nomes</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn-generate">
+                        <i class="fas fa-wand-magic-sparkles"></i>
+                        Gerar Nomes
+                    </button>
+                </form>
+                
+                <!-- Results Section -->
+                <div id="results" class="results" style="display: none;">
+                    <div class="results-header">
+                        <h4><i class="fas fa-list"></i> Nomes Gerados</h4>
+                        <div class="results-actions">
+                            <button id="exportBtn" class="btn-export" onclick="nameGenerator.exportNames()">
+                                <i class="fas fa-download"></i>
+                                Exportar
+                            </button>
+                            <button id="regenerateBtn" class="btn-regenerate">
+                                <i class="fas fa-refresh"></i>
+                                Gerar Novamente
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div id="namesList" class="names-list">
+                        <!-- Names will be generated here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How it Works Section -->
+    <section id="como-funciona" class="how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <h2>Como <span class="gradient-text">Funciona</span></h2>
+                <p>Três passos simples para gerar o nome perfeito</p>
+            </div>
+            
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Digite Palavras-chave</h3>
+                        <p>Insira palavras relacionadas ao seu negócio, produto ou ideia. Quanto mais específico, melhor!</p>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Escolha o Estilo</h3>
+                        <p>Selecione o tom que deseja: profissional, criativo, moderno ou clássico.</p>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Gere e Escolha</h3>
+                        <p>Receba uma lista de nomes únicos e copie o que mais gostar com um clique!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Favorites Section -->
+    <section id="favoritos" class="favorites">
+        <div class="container">
+            <div class="section-header">
+                <h2>Meus <span class="gradient-text">Favoritos</span></h2>
+                <p>Nomes que você salvou para usar depois</p>
+            </div>
+            
+            <div id="favoritesList" class="favorites-list">
+                <div class="empty-state" id="emptyFavorites">
+                    <i class="fas fa-heart"></i>
+                    <h3>Nenhum favorito ainda</h3>
+                    <p>Gere alguns nomes e clique no ❤️ para salvar seus favoritos!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Examples Section -->
+    <section id="exemplos" class="examples">
+        <div class="container">
+            <div class="section-header">
+                <h2>Exemplos de <span class="gradient-text">Nomes Gerados</span></h2>
+                <p>Veja alguns exemplos de nomes criados com nossa ferramenta</p>
+            </div>
+            
+            <div class="examples-grid">
+                <div class="example-card">
+                    <div class="example-category">
+                        <i class="fas fa-laptop-code"></i>
+                        <span>Tecnologia</span>
+                    </div>
+                    <div class="example-names">
+                        <span class="name-tag">TechFlow</span>
+                        <span class="name-tag">InnovaCode</span>
+                        <span class="name-tag">DigitalCraft</span>
+                    </div>
+                </div>
+                
+                <div class="example-card">
+                    <div class="example-category">
+                        <i class="fas fa-leaf"></i>
+                        <span>Sustentabilidade</span>
+                    </div>
+                    <div class="example-names">
+                        <span class="name-tag">EcoVida</span>
+                        <span class="name-tag">GreenTech</span>
+                        <span class="name-tag">VerdeMente</span>
+                    </div>
+                </div>
+                
+                <div class="example-card">
+                    <div class="example-category">
+                        <i class="fas fa-coffee"></i>
+                        <span>Gastronomia</span>
+                    </div>
+                    <div class="example-names">
+                        <span class="name-tag">SaborCasa</span>
+                        <span class="name-tag">DelíciaNova</span>
+                        <span class="name-tag">ChefArt</span>
+                    </div>
+                </div>
+                
+                <div class="example-card">
+                    <div class="example-category">
+                        <i class="fas fa-heart"></i>
+                        <span>Saúde</span>
+                    </div>
+                    <div class="example-names">
+                        <span class="name-tag">VidaSaudável</span>
+                        <span class="name-tag">BemEstar+</span>
+                        <span class="name-tag">CuidarBem</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h3>Nome Fácil</h3>
+                    <p>Gerador de nomes criativos para empreendedores e criativos.</p>
+                </div>
+                
+                <div class="footer-links">
+                    <div class="footer-section">
+                        <h4>Ferramenta</h4>
+                        <ul>
+                            <li><a href="#home">Gerador</a></li>
+                            <li><a href="#como-funciona">Como Funciona</a></li>
+                            <li><a href="#exemplos">Exemplos</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-section">
+                        <h4>Recursos</h4>
+                        <ul>
+                            <li><a href="#">Nomes Profissionais</a></li>
+                            <li><a href="#">Nomes Criativos</a></li>
+                            <li><a href="#">Nomes Internacionais</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 Nome Fácil. Desenvolvido por <a href="https://www.instagram.com/devcloud.tech/" target="_blank">Cloud Dev</a>. Todos os direitos reservados.</p>
+                <div class="footer-social">
+                    <a href="https://github.com/ogeaa" target="_blank"><i class="fab fa-github"></i></a>
+                    <a href="https://www.instagram.com/devcloud.tech/" target="_blank"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <i class="fas fa-check-circle"></i>
+        <span>Nome copiado para a área de transferência!</span>
+    </div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>
